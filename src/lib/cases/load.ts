@@ -3,6 +3,7 @@ import path from 'path'
 import { cache } from 'react'
 import { parse } from 'csv-parse/sync'
 import { loadGeocache } from '@/lib/geocoding/enhanced-geocoding'
+import { readAge } from '@/lib/missing-persons/age'
 import {
   isPublicMissingPersonEligible,
   mapCsvRowToPublicMissingPerson,
@@ -62,6 +63,7 @@ function toCase(record: MissingPerson, today: string): CaseRecord {
     lat: record.latitude,
     lon: record.longitude,
     age: record.age,
+    ageText: readAge(extra('Missing Age', 'age') ?? record.age).text,
     sex: record.gender,
     ethnicity: record.ethnicity,
     height: extra('Height', 'height'),

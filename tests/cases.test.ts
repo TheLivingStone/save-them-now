@@ -6,6 +6,7 @@ import { findNearby, milesBetween } from '../src/lib/cases/nearby.ts'
 import { findGaps, summarise, timeline } from '../src/lib/cases/summary.ts'
 import type { CaseRecord } from '../src/lib/cases/types.ts'
 import { safeReturnPath } from '../src/lib/auth/return-path.ts'
+import { readAge } from '../src/lib/missing-persons/age.ts'
 
 const make = (changes: Partial<CaseRecord> = {}): CaseRecord => ({
   id: 'one',
@@ -66,7 +67,7 @@ test('page address: filters survive a round trip, and junk is ignored', () => {
 })
 
 test('summary: repeats the record and lists what is missing', () => {
-  const lines = summarise(make({ age: 34, agency: 'Sample Police Department' })).join(' ')
+  const lines = summarise(make({ age: 34, ageText: '34', agency: 'Sample Police Department' })).join(' ')
   assert.match(lines, /Sample Person One, 34, was last in contact on 19 May 2026 in Memphis, TN\./)
   assert.doesNotMatch(lines, /undefined|null|NaN/)
   assert.ok(findGaps(make()).includes('There is no photo.'))
@@ -91,4 +92,14 @@ test('sign-in only returns to pages on this site', () => {
   for (const bad of ['https://evil.example', '//evil.example', '/\\evil.example', 'javascript:alert(1)', '', null]) {
     assert.equal(safeReturnPath(bad), '/dashboard')
   }
+})
+
+test('ages: ranges, babies and nonsense are read as written', () => {
+  assert.deepEqual(readAge('34 Years'), { years: 34, text: '34' })
+  assert.deepEqual(readAge('25 - 39 Years'), { years: 25, text: '25 to 39' })
+  assert.deepEqual(readAge('< 1 Year'), { years: 0, text: 'under 1' })
+  assert.deepEqual(readAge('8 Months'), { years: 0, text: 'under 1' })
+  assert.deepEqual(readAge(16), { years: 16, text: '16' })
+  assert.deepEqual(readAge(2539), {})
+  assert.deepEqual(readAge(''), {})
 })

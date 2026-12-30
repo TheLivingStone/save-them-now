@@ -36,8 +36,8 @@ export function formatDuration(days?: number) {
   return `${years} yr${rest ? ` ${rest} d` : ''}`
 }
 
-export function ageAndSex(record: Pick<CaseRecord, 'age' | 'sex'>) {
-  const parts = [record.age === undefined ? undefined : `Age ${record.age}`, record.sex]
+export function ageAndSex(record: Pick<CaseRecord, 'ageText' | 'sex'>) {
+  const parts = [record.ageText && `Age ${record.ageText}`, record.sex]
   return parts.filter(Boolean).join(' · ') || 'Age and sex not recorded'
 }
 

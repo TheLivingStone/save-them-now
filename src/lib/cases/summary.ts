@@ -8,7 +8,7 @@ import type { CaseRecord } from './types.ts'
 export function summarise(record: CaseRecord): string[] {
   const lines: string[] = []
 
-  const who = record.age === undefined ? record.name : `${record.name}, ${record.age},`
+  const who = record.ageText ? `${record.name}, ${record.ageText},` : record.name
   const when = record.lastContact ? ` on ${formatDay(record.lastContact)}` : ''
   lines.push(`${who} was last in contact${when} in ${record.place}.`)
 

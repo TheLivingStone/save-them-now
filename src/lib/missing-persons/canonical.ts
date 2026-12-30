@@ -1,4 +1,5 @@
 import crypto from 'crypto'
+import { readAge } from '@/lib/missing-persons/age'
 import type { MissingPersonData } from '@/lib/firestore/services'
 import type { MissingPerson, MissingPersonSourceType, MissingPersonTrustTier, MissingPersonVerificationStatus } from '@/types/missing-person'
 
@@ -129,13 +130,7 @@ function parseTimestamp(value: unknown): string | undefined {
 }
 
 function parseAge(value: unknown) {
-  if (value === null || value === undefined) return undefined
-
-  const digits = String(value).replace(/\D/g, '')
-  if (!digits) return undefined
-
-  const age = Number.parseInt(digits, 10)
-  return Number.isNaN(age) ? undefined : age
+  return readAge(value).years
 }
 
 function buildLocation(city?: string, county?: string, state?: string) {

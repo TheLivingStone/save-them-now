@@ -18,7 +18,10 @@ export interface CaseRecord {
   state?: string
   lat?: number
   lon?: number
+  /** Whole years, used for sorting and filters */
   age?: number
+  /** The age as it should be read, such as "25 to 39" */
+  ageText?: string
   sex?: string
   ethnicity?: string
   height?: string
@@ -49,14 +52,14 @@ export const STATUS_COLOR: Record<CaseStatus, string> = {
 export type CaseCardData = Pick<
   CaseRecord,
   | 'id' | 'caseNumber' | 'name' | 'initials' | 'status' | 'category' | 'place' | 'city' | 'state' | 'lat' | 'lon'
-  | 'age' | 'sex' | 'photo' | 'agency' | 'lastContact' | 'updated' | 'daysMissing'
+  | 'ageText' | 'sex' | 'photo' | 'agency' | 'lastContact' | 'updated' | 'daysMissing'
 >
 
 export function toCard(record: CaseRecord): CaseCardData {
   const { id, caseNumber, name, initials, status, category, place, city, state, lat, lon } = record
-  const { age, sex, photo, agency, lastContact, updated, daysMissing } = record
+  const { ageText, sex, photo, agency, lastContact, updated, daysMissing } = record
   return {
     id, caseNumber, name, initials, status, category, place, city, state, lat, lon,
-    age, sex, photo, agency, lastContact, updated, daysMissing
+    ageText, sex, photo, agency, lastContact, updated, daysMissing
   }
 }
