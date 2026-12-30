@@ -10,7 +10,11 @@ const nextConfig = {
 
   // Configure external packages that should not be bundled
   experimental: {
-    serverComponentsExternalPackages: ['leaflet']
+    serverComponentsExternalPackages: ['leaflet'],
+    // The pages read these two files while running, so they must ship with the server
+    outputFileTracingIncludes: {
+      '/**': ['./missing-persons.csv', './geocache.json']
+    }
   },
 
   // Image optimization

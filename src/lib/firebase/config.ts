@@ -35,7 +35,6 @@ if (isFirebaseConfigValid()) {
     db = getFirestore(app)
     auth = getAuth(app)
     storage = getStorage(app)
-    console.log('Firebase initialized successfully')
   } catch (error) {
     console.warn('Firebase initialization failed:', error)
     app = null
@@ -43,8 +42,9 @@ if (isFirebaseConfigValid()) {
     auth = null
     storage = null
   }
-} else {
-  console.warn('Firebase config is invalid or incomplete, skipping initialization')
+} else if (firebaseConfig.apiKey || firebaseConfig.projectId) {
+  // Nothing set at all is fine: the site then runs on sample cases
+  console.warn('Firebase is only partly set up, so it is switched off')
 }
 
 export { db, auth, storage }

@@ -68,6 +68,13 @@ const SOURCE_DEFAULTS: Record<string, SourceDefaults> = {
     trustTier: 'curated',
     verificationStatus: 'reviewed'
   },
+  sample: {
+    sourceAuthority: 'Made-up sample data',
+    sourceUrl: '/about#sample-data',
+    sourceType: 'sample',
+    trustTier: 'sample',
+    verificationStatus: 'sample'
+  },
   legacy_csv: {
     sourceAuthority: 'NamUs curated export',
     sourceUrl: 'https://namus.nij.ojp.gov/',
@@ -339,7 +346,9 @@ export function mapCsvRowToPublicMissingPerson(
   const name = [firstName, lastName].filter(Boolean).join(' ').trim()
   const age = parseAge(row['Missing Age'])
   const location = buildLocation(city, county, state)
-  const sourceDefaults = getSourceDefaults('legacy_csv')
+  // Sample cases must never look like they came from a real source
+  const sourceId = caseNumber.startsWith('SAMPLE-') ? 'sample' : 'legacy_csv'
+  const sourceDefaults = getSourceDefaults(sourceId)
   const sourceRecordId = caseNumber || `csv-row-${index + 1}`
   const sourceLastVerifiedAt = parseTimestamp(row['Date Modified']) || new Date().toISOString()
   const ingestedAt = sourceLastVerifiedAt
@@ -361,17 +370,18 @@ export function mapCsvRowToPublicMissingPerson(
     state,
     caseNumber,
     dateMissing: String(row['DLC'] || '').trim() || undefined,
-    dateReported: String(row['Date Modified'] || '').trim() || undefined,
+    dateReported: String(row['Date Reported'] || row['Date Modified'] || '').trim() || undefined,
     location,
     latitude,
     longitude,
-    status: 'Active',
-    category: deriveCategory(age),
+    status: String(row['Status'] || '').trim() || 'Active',
+    category: deriveCategory(age, String(row['Category'] || '').trim() || undefined),
     age,
     gender: String(row['Biological Sex'] || '').trim() || undefined,
     ethnicity: String(row['Race / Ethnicity'] || '').trim() || undefined,
     description: caseNumber ? `Case #${caseNumber} from ${city || 'unknown city'}, ${state}` : undefined,
-    sourceId: 'legacy_csv',
+    circumstances: String(row['Circumstances'] || '').trim() || undefined,
+    sourceId,
     sourceRecordId,
     sourceUrl: sourceDefaults.sourceUrl,
     sourceAuthority: sourceDefaults.sourceAuthority,

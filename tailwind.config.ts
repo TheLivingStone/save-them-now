@@ -9,6 +9,30 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
+        // The site's look: warm near-black, paper-white text, one orange accent
+        stn: {
+          ground: '#14110F',
+          deep: '#171310',
+          band: '#191512',
+          panel: '#1E1917',
+          raised: '#241E1B',
+          hover: '#272019',
+          field: '#221D1A',
+          portrait: '#2A2320',
+          hair: '#29221E',
+          line: '#302823',
+          edge: '#40352E',
+          bone: '#F5EFE8',
+          body: '#DCD3C8',
+          soft: '#BCB1A4',
+          mute: '#A79B8D',
+          dim: '#9A8E80',
+          ember: '#E2603C',
+          glow: '#EE7654',
+          ink: '#1A0E08',
+          amber: '#D9A441',
+          leaf: '#6FA88A',
+        },
         // Mission-themed color palette
         mission: {
           primary: '#2563eb', // Blue for hope and trust
@@ -110,6 +134,8 @@ const config: Config = {
       },
       fontFamily: {
         'mission': ['Inter', 'system-ui', 'sans-serif'],
+        'sans': ['var(--font-sans)', 'system-ui', 'sans-serif'],
+        'serif': ['var(--font-serif)', 'Georgia', 'serif'],
       },
       fontSize: {
         'xs': ['0.75rem', { lineHeight: '1rem' }],

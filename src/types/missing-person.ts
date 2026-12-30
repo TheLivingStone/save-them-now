@@ -40,15 +40,18 @@ export type MissingPersonSourceType =
   | 'partner'
   | 'manual'
   | 'curated_dataset'
+  | 'sample'
 
 export type MissingPersonVerificationStatus =
   | 'promoted'
   | 'reviewed'
   | 'staging'
   | 'quarantined'
+  | 'sample'
 
 export type MissingPersonTrustTier =
   | 'official'
   | 'state'
   | 'partner'
   | 'curated'
+  | 'sample'

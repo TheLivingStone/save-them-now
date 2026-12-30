@@ -16,6 +16,19 @@ function getConfiguredAdminEmails(): string[] {
 }
 
 export async function requireAdminApiAccess() {
+  // No admin list means nobody gets in, so there is no need to look for a session
+  const adminEmails = getConfiguredAdminEmails()
+
+  if (adminEmails.length === 0) {
+    return {
+      ok: false as const,
+      response: NextResponse.json(
+        { error: 'Admin access is not configured' },
+        { status: 503 }
+      )
+    }
+  }
+
   const session = await getServerSession(authConfig)
   const email = session?.user?.email?.toLowerCase()
 
@@ -25,18 +38,6 @@ export async function requireAdminApiAccess() {
       response: NextResponse.json(
         { error: 'Authentication required' },
         { status: 401 }
-      )
-    }
-  }
-
-  const adminEmails = getConfiguredAdminEmails()
-
-  if (adminEmails.length === 0) {
-    return {
-      ok: false as const,
-      response: NextResponse.json(
-        { error: 'Admin access is not configured' },
-        { status: 503 }
       )
     }
   }

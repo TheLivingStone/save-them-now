@@ -1,20 +1,19 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { schedulerService } from '@/lib/scheduler/SchedulerService'
+import { requireAdminApiAccess } from '@/lib/auth/admin-access'
 
 /**
  * API Route to Start the Data Collection Scheduler
  *
  * POST /api/admin/scheduler/start
  *
- * Security: Should be protected with authentication in production
+ * Only signed-in people on the admin list (ADMIN_EMAILS) can use this.
  */
 export async function POST(request: NextRequest) {
+  const access = await requireAdminApiAccess()
+  if (!access.ok) return access.response
+
   try {
-    // TODO: Add authentication check here
-    // const session = await getServerSession(authOptions)
-    // if (!session || session.user.role !== 'admin') {
-    //   return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
-    // }
 
     console.log('🚀 Admin requested scheduler start...')
 
@@ -52,6 +51,9 @@ export async function POST(request: NextRequest) {
 
 // GET method to check if start endpoint is available
 export async function GET(request: NextRequest) {
+  const access = await requireAdminApiAccess()
+  if (!access.ok) return access.response
+
   return NextResponse.json({
     endpoint: '/api/admin/scheduler/start',
     method: 'POST',

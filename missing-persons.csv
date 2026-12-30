@@ -1,9 +1,13 @@
-"Case Number","DLC","Legal Last Name","Legal First Name","Missing Age","City","County","State","Biological Sex","Race / Ethnicity","Date Modified"
-"SAMPLE-0001",03/14/2019,"SAMPLE","PERSON ONE","34 Years","Springfield","Sangamon","IL","Male","White / Caucasian",08/02/2025
-"SAMPLE-0002",11/02/2021,"SAMPLE","PERSON TWO","27 Years","Houston","Harris","TX","Female","Hispanic / Latino",01/15/2025
-"SAMPLE-0003",06/01/1998,"SAMPLE","PERSON THREE","41 Years","Portland","Multnomah","OR","Male","Uncertain",05/20/2024
-"SAMPLE-0004",09/09/2016,"SAMPLE","PERSON FOUR","52 Years","Miami","Miami-Dade","FL","Female","Black / African American",02/11/2025
-"SAMPLE-0005",01/23/2023,"SAMPLE","PERSON FIVE","19 Years","Phoenix","Maricopa","AZ","Male","White / Caucasian",06/30/2025
-"SAMPLE-0006",07/18/2010,"SAMPLE","PERSON SIX","66 Years","Denver","Denver","CO","Female","Asian",03/03/2024
-"SAMPLE-0007",12/05/2024,"SAMPLE","PERSON SEVEN","30 Years","Atlanta","Fulton","GA","Male","Black / African American",07/21/2025
-"SAMPLE-0008",04/27/2005,"SAMPLE","PERSON EIGHT","23 Years","Seattle","King","WA","Female","White / Caucasian",10/09/2024
+Case Number,DLC,Legal Last Name,Legal First Name,Missing Age,City,County,State,Biological Sex,Race / Ethnicity,Date Reported,Date Modified,Status,Category,Height,Weight,Hair,Eyes,Circumstances,Agency,Agency Phone
+SAMPLE-0001,06/02/2026,One,Sample Person,16 Years,Yuma,Yuma,AZ,Female,Hispanic / Latino,06/03/2026,12/12/2026,Active,Missing Children,5 ft 3 in,118 lb,Black,Brown,Made-up example. Left a shift at work in the evening and did not get home.,Sample Police Department,555-0100
+SAMPLE-0002,05/19/2026,Two,Sample Person,34 Years,Memphis,Shelby,TN,Male,Black / African American,05/22/2026,11/30/2026,Active,Missing Adults,6 ft 0 in,190 lb,Black,Brown,Made-up example. Left a family address on foot and did not return.,Sample Police Department,555-0100
+SAMPLE-0003,11/08/2025,Three,Sample Person,21 Years,Rapid City,Pennington,SD,Female,American Indian / Alaska Native,11/11/2025,09/15/2026,Cold case,Missing Adults,5 ft 5 in,134 lb,Black,Brown,Made-up example. Last seen at a petrol station east of town.,Sample Police Department,555-0100
+SAMPLE-0004,11/30/2026,Four,Sample Person,9 Years,Toledo,Lucas,OH,Male,White / Caucasian,11/30/2026,12/20/2026,Active,Missing Children,4 ft 4 in,71 lb,Brown,Hazel,Made-up example. Did not arrive home from a park close to home.,Sample Police Department,555-0100
+SAMPLE-0005,04/11/2026,Five,Sample Person,27 Years,San Jose,Santa Clara,CA,Female,Asian,04/13/2026,10/02/2026,Active,Missing Adults,5 ft 2 in,112 lb,Black,Brown,Made-up example. Last contact was a text message to a coworker.,Sample Police Department,555-0100
+SAMPLE-0006,12/14/2026,Six,Sample Person,71 Years,Baton Rouge,East Baton Rouge,LA,Female,White / Caucasian,12/14/2026,12/21/2026,Active,Endangered,5 ft 4 in,140 lb,Grey,Blue,Made-up example. Walked away from a care home and may be confused.,Sample Police Department,555-0100
+SAMPLE-0007,02/27/2026,Seven,Sample Person,19 Years,Atlanta,Fulton,GA,Male,Black / African American,03/02/2026,08/19/2026,Active,Missing Adults,,,Black,Brown,Made-up example. Last seen getting on a northbound train.,Sample Police Department,555-0100
+SAMPLE-0008,07/06/2026,Eight,Sample Person,14 Years,Buffalo,Erie,NY,Female,White / Caucasian,07/06/2026,12/01/2026,Active,Missing Children,5 ft 1 in,105 lb,Blonde,Grey,,Sample Police Department,555-0100
+SAMPLE-0009,09/15/2024,Nine,Sample Person,45 Years,El Paso,El Paso,TX,Male,Hispanic / Latino,10/01/2024,03/28/2026,Cold case,Missing Veterans,5 ft 9 in,178 lb,,,"Made-up example. A veteran, last seen at a shelter.",Sample Police Department,555-0100
+SAMPLE-0010,06/25/2026,Ten,Sample Person,31 Years,Miami,Miami-Dade,FL,Female,Black / African American,06/26/2026,11/09/2026,Active,Missing Adults,5 ft 7 in,150 lb,Black,Brown,Made-up example. Did not return from an evening walk.,Sample Police Department,555-0100
+SAMPLE-0011,03/02/2023,Eleven,Sample Person,58 Years,Spokane,Spokane,WA,Male,White / Caucasian,03/03/2023,01/17/2026,Cold case,Missing Veterans,6 ft 1 in,205 lb,Grey,Blue,Made-up example. Last seen at the start of a hiking trail with a day pack.,Sample Police Department,555-0100
+SAMPLE-0012,08/05/2026,Twelve,Sample Person,62 Years,Chicago,Cook,IL,Female,Black / African American,08/06/2026,08/09/2026,Resolved,Missing Adults,5 ft 6 in,148 lb,Black,Brown,Made-up example. Found safe four days after last contact.,Sample Police Department,555-0100

@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { adminDb } from '@/lib/firebase/admin'
 import { missingPersonsService } from '@/lib/firestore/services'
+import { requireAdminApiAccess } from '@/lib/auth/admin-access'
 
 // Force dynamic rendering for this route
 export const dynamic = 'force-dynamic'
@@ -104,6 +105,9 @@ interface HealthAlert {
 }
 
 export async function GET(request: NextRequest) {
+  const access = await requireAdminApiAccess()
+  if (!access.ok) return access.response
+
   try {
     const searchParams = request.nextUrl.searchParams
     const timeRange = searchParams.get('range') || '24h'

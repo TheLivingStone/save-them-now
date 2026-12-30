@@ -4,7 +4,9 @@
   "installCommand": "npm install",
   "framework": "nextjs",
   "outputDirectory": ".next",
-  "regions": ["iad1"],
+  "regions": [
+    "iad1"
+  ],
   "env": {
     "NODE_ENV": "production"
   },
@@ -36,7 +38,7 @@
       ]
     },
     {
-      "source": "/api/(.*)",
+      "source": "/api/missing-persons",
       "headers": [
         {
           "key": "Cache-Control",
@@ -68,12 +70,6 @@
       "source": "/home",
       "destination": "/",
       "permanent": true
-    }
-  ],
-  "rewrites": [
-    {
-      "source": "/api/health",
-      "destination": "/api/healthcheck"
     }
   ]
 }

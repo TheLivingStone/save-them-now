@@ -15,7 +15,8 @@ keys/
 *.sqlite
 *.sqlite-*
 *.db
-database/
+/database/
 
 __pycache__/
 *.pyc
+*.tsbuildinfo

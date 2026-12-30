@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { schedulerService } from '@/lib/scheduler/SchedulerService'
 import { dataSourceManager } from '@/lib/data-sources/DataSourceManager'
+import { requireAdminApiAccess } from '@/lib/auth/admin-access'
 
 /**
  * API Route to Get Scheduler Status
@@ -10,6 +11,9 @@ import { dataSourceManager } from '@/lib/data-sources/DataSourceManager'
  * Returns detailed status information about the data collection scheduler
  */
 export async function GET(request: NextRequest) {
+  const access = await requireAdminApiAccess()
+  if (!access.ok) return access.response
+
   try {
     // Get scheduler statistics
     const schedulerStats = schedulerService.getStatistics()
