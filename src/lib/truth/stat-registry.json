@@ -1,0 +1,79 @@
+{
+  "sources": [
+    {
+      "sourceId": "fbi_ncic_2025",
+      "sourceName": "FBI NCIC Missing Person and Unidentified Person Statistics (2025)",
+      "publisher": "Federal Bureau of Investigation",
+      "sourceUrl": "https://www.fbi.gov/file-repository/2025-ncic-missing-person-and-unidentified-person-statistics.pdf",
+      "publicationDate": "2026-02-04",
+      "scope": "United States",
+      "evidenceClass": "national_headline_statistics"
+    },
+    {
+      "sourceId": "namus_extent_of_problem",
+      "sourceName": "NamUs: The Extent of the Problem",
+      "publisher": "National Missing and Unidentified Persons System",
+      "sourceUrl": "https://namus.nij.ojp.gov/about",
+      "publicationDate": "2026-03-26",
+      "scope": "United States",
+      "evidenceClass": "historical_context"
+    }
+  ],
+  "stats": [
+    {
+      "statId": "ncic_missing_entries_2025",
+      "label": "Missing-person records entered into NCIC in 2025",
+      "value": 498038,
+      "displayValue": "498,038",
+      "asOfDate": "2025-12-31",
+      "scope": "United States",
+      "definition": "Missing-person records entered into the FBI National Crime Information Center during calendar year 2025.",
+      "sourceId": "fbi_ncic_2025",
+      "allowedSurfaces": ["homepage", "about", "trust"]
+    },
+    {
+      "statId": "ncic_active_records_2025",
+      "label": "Active NCIC missing-person records on December 31, 2025",
+      "value": 88093,
+      "displayValue": "88,093",
+      "asOfDate": "2025-12-31",
+      "scope": "United States",
+      "definition": "Active missing-person records in NCIC at year end, as reported by the FBI for December 31, 2025.",
+      "sourceId": "fbi_ncic_2025",
+      "allowedSurfaces": ["homepage", "about", "trust"]
+    },
+    {
+      "statId": "ncic_juvenile_entries_2025",
+      "label": "NCIC entries for juveniles ages 0-17 in 2025",
+      "value": 323767,
+      "displayValue": "323,767",
+      "asOfDate": "2025-12-31",
+      "scope": "United States",
+      "definition": "NCIC missing-person entries in 2025 for juveniles ages 0-17, based on the FBI entry summary table.",
+      "sourceId": "fbi_ncic_2025",
+      "allowedSurfaces": ["homepage", "about", "trust"]
+    },
+    {
+      "statId": "namus_missing_reports_context",
+      "label": "Historical NamUs context: more than 600,000 reports annually",
+      "value": 600000,
+      "displayValue": "600,000+",
+      "asOfDate": "2020-12-31",
+      "scope": "United States",
+      "definition": "Historical context from NamUs describing the scale of missing-person reports; not a current-year headline metric.",
+      "sourceId": "namus_extent_of_problem",
+      "allowedSurfaces": ["historical_context"]
+    },
+    {
+      "statId": "namus_unidentified_bodies_context",
+      "label": "Historical NamUs context: unidentified bodies recovered each year",
+      "value": 4400,
+      "displayValue": "4,400",
+      "asOfDate": "2004-12-31",
+      "scope": "United States",
+      "definition": "Historical context cited by NamUs about unidentified bodies recovered each year; not a current-year headline metric.",
+      "sourceId": "namus_extent_of_problem",
+      "allowedSurfaces": ["historical_context"]
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+node_modules/
+.next/
+.DS_Store
+*.log
+
+# Keys and settings never go in the repository
+.env
+.env.*
+!.env.example
+keys/
+*.pem
+*service-account*.json
+
+# Databases and real case data never go in the repository
+*.sqlite
+*.sqlite-*
+*.db
+database/
+
+__pycache__/
+*.pyc
