@@ -1,7 +1,8 @@
-/** True when sign-in is set up. Without it the site still works, with no accounts. */
-export const ACCOUNTS_ON = Boolean(
-  process.env.NEXT_PUBLIC_FIREBASE_API_KEY && process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID
-)
+/**
+ * Accounts have their own switch, because they also need a sign-in secret and an admin key.
+ * Connecting a case list does not turn them on. Without accounts the site still works.
+ */
+export const ACCOUNTS_ON = process.env.NEXT_PUBLIC_ACCOUNTS_ON === 'true'
 
 export const NAV = [
   { href: '/map', label: 'Case map' },
